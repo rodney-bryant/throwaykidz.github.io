@@ -1,14 +1,257 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Throwaway Kidz</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Throwaykidz.com · Season 4</title>
+<meta name="description" content="Throwaykidz: a made-up neon arcade league. Season 4 is live. Pick a crew: Signal Four or Purple Triangles.">
+<meta property="og:title" content="Throwaykidz.com · Season 4">
+<meta property="og:description" content="A made-up neon arcade league. Pick a crew: Signal Four or Purple Triangles.">
+<meta property="og:image" content="img/tk.jpg">
+<meta name="theme-color" content="#0a0f0a">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#07090a; --panel:#111417; --ink:#f2f5f2; --muted:#9aa5a0;
+    --neon:#39ff14; --neon-soft:#2bd40f;
+    --sig-red:#ff1f1f; --sig-blue:#1f3dff; --sig-black:#0b0b0b;
+    --purple:#a23cff; --purple-hot:#e05cff;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: "Arial Black", "Helvetica Neue", Arial, system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--mono);
+    background-image:radial-gradient(circle at 50% -10%, rgba(57,255,20,.18), transparent 55%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);}
+  a{color:var(--neon)}
+  img{max-width:100%;height:auto;display:block}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;display:flex;gap:1rem;align-items:center;justify-content:space-between;
+    padding:.75rem 1.25rem;background:rgba(7,9,10,.85);backdrop-filter:blur(8px);border-bottom:1px solid rgba(57,255,20,.25)}
+  nav .brand{font:900 1.1rem var(--sans);letter-spacing:.04em;color:var(--neon);text-decoration:none;text-shadow:0 0 10px rgba(57,255,20,.6)}
+  nav ul{list-style:none;display:flex;gap:1rem;margin:0;padding:0;flex-wrap:wrap}
+  nav ul a{color:var(--ink);text-decoration:none;font-size:.9rem}
+  nav ul a:hover{color:var(--neon)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.5rem;align-items:center;
+    max-width:1100px;margin:0 auto;padding:4rem 1.25rem 3rem}
+  .hero .logo{border-radius:18px;overflow:hidden;box-shadow:0 0 0 2px var(--neon),0 0 60px rgba(57,255,20,.45);animation:pulse 3.2s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 2px var(--neon),0 0 95px rgba(57,255,20,.7)}}
+  .kicker{display:inline-block;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bg);background:var(--neon);padding:.2rem .6rem;border-radius:4px}
+  h1{font:900 clamp(2.4rem,6vw,4.4rem)/1 var(--sans);margin:.8rem 0 1rem;letter-spacing:-.01em}
+  h1 .glow{color:var(--neon);text-shadow:0 0 18px rgba(57,255,20,.75)}
+  .lede{font-size:1.1rem;color:#d6ddd8;max-width:34rem}
+  .cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+  .btn{font:900 .95rem var(--sans);text-decoration:none;padding:.8rem 1.2rem;border-radius:10px;letter-spacing:.03em;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.sig{background:var(--sig-red);color:#fff;box-shadow:4px 4px 0 var(--sig-black),4px 4px 0 2px var(--sig-blue)}
+  .btn.pt{background:var(--purple);color:#fff;box-shadow:0 0 24px rgba(162,60,255,.6)}
+
+  /* ticker */
+  .ticker{overflow:hidden;border-block:1px solid rgba(57,255,20,.3);background:#050705;white-space:nowrap}
+  .ticker span{display:inline-block;padding:.6rem 0;animation:scroll 28s linear infinite;color:var(--neon)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* crews */
+  section{max-width:1100px;margin:0 auto;padding:4rem 1.25rem}
+  h2{font:900 clamp(1.8rem,4vw,2.8rem)/1.05 var(--sans);margin:.4rem 0 1rem}
+  .crew{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:2.5rem;align-items:start}
+  .crew .pics{display:grid;gap:1rem}
+  .crew .pics img{border-radius:12px}
+  .tag{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1.5rem 0}
+  .stat{background:var(--panel);border-radius:10px;padding:.9rem;border:1px solid rgba(255,255,255,.08)}
+  .stat b{display:block;font:900 1.6rem var(--sans)}
+  .stat small{color:var(--muted)}
+  ul.rules{padding-left:1.1rem}
+  ul.rules li{margin:.35rem 0}
+
+  #signal-four{position:relative}
+  #signal-four::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:24px;
+    background:linear-gradient(135deg,rgba(255,31,31,.16),rgba(31,61,255,.12) 60%,transparent)}
+  #signal-four .tag,#signal-four h2 em{color:var(--sig-red)}
+  #signal-four .stat b{color:var(--sig-red)}
+  #signal-four .stat:nth-child(2) b{color:#6f86ff}
+
+  #purple-triangles{position:relative}
+  #purple-triangles::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:24px;
+    background:radial-gradient(circle at 20% 30%,rgba(162,60,255,.28),transparent 60%)}
+  #purple-triangles .tag,#purple-triangles h2 em{color:var(--purple-hot)}
+  #purple-triangles .stat b{color:var(--purple-hot)}
+  h2 em{font-style:normal}
+
+  /* season */
+  .season{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+  .week{background:var(--panel);border-radius:12px;padding:1rem;border-top:3px solid var(--neon)}
+  .week h3{margin:.2rem 0 .4rem;font:900 1.05rem var(--sans)}
+  .week p{margin:0;color:#cfd6d2;font-size:.92rem}
+  .vs{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin:2rem 0;flex-wrap:wrap}
+  .vs img{width:110px;border-radius:10px}
+  .vs strong{font:900 2.4rem var(--sans);color:var(--neon);text-shadow:0 0 14px rgba(57,255,20,.7)}
+
+  /* join */
+  .join{text-align:center;background:var(--panel);border-radius:20px;border:1px solid rgba(57,255,20,.3)}
+  .picker{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+  .picker button{font:900 1rem var(--sans);cursor:pointer;border:0;border-radius:10px;padding:.9rem 1.3rem;color:#fff}
+  .picker .sig{background:var(--sig-red)}
+  .picker .pt{background:var(--purple)}
+  #verdict{min-height:1.6em;margin-top:1.25rem;color:var(--neon);font-size:1.05rem}
+
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2.5rem 1.25rem 3rem;border-top:1px solid rgba(255,255,255,.08)}
+
+  @media (max-width:780px){
+    .hero,.crew{grid-template-columns:1fr}
+    .hero .logo{max-width:340px;margin:0 auto}
+    .crew .pics{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .season{grid-template-columns:repeat(2,minmax(0,1fr))}
+    nav ul{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Throwaway Kidz</h1>
-    <p>Welcome to our website.</p>
-  </main>
+
+<nav>
+  <a class="brand" href="#top">THROWAYKIDZ</a>
+  <ul>
+    <li><a href="#signal-four">Signal Four</a></li>
+    <li><a href="#purple-triangles">Purple Triangles</a></li>
+    <li><a href="#season">Season 4</a></li>
+    <li><a href="#join">Pick a crew</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="logo">
+    <picture>
+      <source srcset="img/tk.webp" type="image/webp">
+      <img src="img/tk.jpg" width="600" height="895" alt="Chrome TK logo glowing green, with Throwaykidz.com S-4 underneath">
+    </picture>
+  </div>
+  <div>
+    <span class="kicker">Season 4 · S-4 · now live</span>
+    <h1>Throw away the <span class="glow">rulebook.</span></h1>
+    <p class="lede">Throwaykidz is a made-up neon arcade league for anyone who ever got told to sit down, quiet down, or pick a lane. Two crews. One season. Zero adult supervision (of the rules, anyway).</p>
+    <div class="cta">
+      <a class="btn sig" href="#signal-four">Tune in to Signal Four</a>
+      <a class="btn pt" href="#purple-triangles">Enter the Triangle</a>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><span>
+  ▲ SEASON 4 IS LIVE &nbsp;•&nbsp; SIG-4 CLAIMS THE CONTROL ROOM &nbsp;•&nbsp; PURPLE TRIANGLES DENY EVERYTHING &nbsp;•&nbsp; THE RULEBOOK HAS BEEN RECYCLED &nbsp;•&nbsp; TRANSMISSION 004 INCOMING &nbsp;•&nbsp; NO GROWN-UPS WERE CONSULTED &nbsp;•&nbsp;
+  ▲ SEASON 4 IS LIVE &nbsp;•&nbsp; SIG-4 CLAIMS THE CONTROL ROOM &nbsp;•&nbsp; PURPLE TRIANGLES DENY EVERYTHING &nbsp;•&nbsp; THE RULEBOOK HAS BEEN RECYCLED &nbsp;•&nbsp; TRANSMISSION 004 INCOMING &nbsp;•&nbsp; NO GROWN-UPS WERE CONSULTED &nbsp;•&nbsp;
+</span></div>
+
+<section id="signal-four">
+  <div class="crew">
+    <div class="pics">
+      <picture>
+        <source srcset="img/signal-four.webp" type="image/webp">
+        <img src="img/signal-four.jpg" width="416" height="741" loading="lazy" alt="Signal Four logo: a red and black hexagonal 4 under hand-lettered Signal Four">
+      </picture>
+      <picture>
+        <source srcset="img/sig-4.webp" type="image/webp">
+        <img src="img/sig-4.jpg" width="420" height="890" loading="lazy" alt="SIG-4 logo: the same 4 in red and blue with SIG-4 lettering">
+      </picture>
+    </div>
+    <div>
+      <span class="tag">Crew 01 · Call sign SIG-4</span>
+      <h2><em>Signal Four</em>: we're on the air.</h2>
+      <p>Signal Four runs a pirate radio station out of a closet nobody remembers building. They broadcast on channel four because channels one through three "felt corporate." Home colors are red and black. Away colors are red and blue, because somebody spilled paint on the good jerseys and they decided it looked better.</p>
+      <div class="stats">
+        <div class="stat"><b>4</b><small>channels (they only use one)</small></div>
+        <div class="stat"><b>2</b><small>jersey sets, one on purpose</small></div>
+        <div class="stat"><b>0</b><small>permits for the antenna</small></div>
+      </div>
+      <ul class="rules">
+        <li><strong>Motto:</strong> "If you can hear this, you're already in."</li>
+        <li><strong>Special move:</strong> The Static Drop. Everyone goes silent for four seconds, then chaos.</li>
+        <li><strong>Weakness:</strong> Cannot resist answering a walkie-talkie.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="purple-triangles">
+  <div class="crew">
+    <div class="pics">
+      <picture>
+        <source srcset="img/purple-triangles.webp" type="image/webp">
+        <img src="img/purple-triangles.jpg" width="597" height="1062" loading="lazy" alt="Purple Triangles logo: a glowing purple P with a small triangle cut into it">
+      </picture>
+    </div>
+    <div>
+      <span class="tag">Crew 02 · Shape of things to come</span>
+      <h2><em>Purple Triangles</em>: three sides, no explanations.</h2>
+      <p>Nobody knows who founded the Purple Triangles. Nobody knows why the logo is a P with a triangle in it. Ask them and they'll just point at the triangle, nod slowly, and walk away. They meet under a purple light that is always buzzing a little, and they like it that way.</p>
+      <div class="stats">
+        <div class="stat"><b>3</b><small>sides, all of them right</small></div>
+        <div class="stat"><b>1</b><small>light bulb, very purple</small></div>
+        <div class="stat"><b>?</b><small>members (classified)</small></div>
+      </div>
+      <ul class="rules">
+        <li><strong>Motto:</strong> "Every angle covered."</li>
+        <li><strong>Special move:</strong> The Triangle Offense. Three players, three directions, one very confused opponent.</li>
+        <li><strong>Weakness:</strong> Round tables. They refuse to sit at them.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="season">
+  <span class="tag" style="color:var(--neon)">Season 4 · S-4</span>
+  <h2>The schedule (subject to vibes)</h2>
+  <div class="vs">
+    <img src="img/sig-4.jpg" width="420" height="890" alt="SIG-4 logo" loading="lazy">
+    <strong>VS</strong>
+    <img src="img/purple-triangles.jpg" width="597" height="1062" alt="Purple Triangles logo" loading="lazy">
+  </div>
+  <div class="season">
+    <div class="week"><h3>Week 1</h3><p>Opening night. Signal Four hijacks the scoreboard and plays the same song for an hour.</p></div>
+    <div class="week"><h3>Week 2</h3><p>The Triangle Maze. Purple Triangles build it, nobody else can find the exit, including them.</p></div>
+    <div class="week"><h3>Week 3</h3><p>Static Night. All lights off, all radios on, first crew to laugh loses.</p></div>
+    <div class="week"><h3>Week 4</h3><p>The S-4 Final. Winner keeps the glowing TK. Loser has to explain the rules to a grown-up.</p></div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="join" style="padding:3rem 1.25rem">
+    <span class="tag" style="color:var(--neon)">Pick a crew</span>
+    <h2>Which side are you on?</h2>
+    <p class="lede" style="margin:0 auto">No sign-up, no forms, no grown-ups. Just pick.</p>
+    <div class="picker">
+      <button class="sig" type="button" data-crew="sig">I'm Signal Four</button>
+      <button class="pt" type="button" data-crew="pt">I'm a Purple Triangle</button>
+    </div>
+    <p id="verdict" aria-live="polite"></p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Throwaykidz.com</strong> · Season 4 · S-4</p>
+  <p>Throwaykidz, Signal Four and Purple Triangles are made up for fun. This is parody, not a real league, and any resemblance to real people or teams is a coincidence. No kids were thrown away in the making of this site.</p>
+</footer>
+
+<script>
+  (function(){
+    var lines = {
+      sig: ["Signal received. Welcome to channel four.", "You're on the air. Say something cool.", "SIG-4 copies. Grab a walkie-talkie."],
+      pt:  ["The triangle has chosen you. Don't ask why.", "Welcome. Please avoid round tables.", "Three sides. One of them is yours now."]
+    };
+    var out = document.getElementById('verdict');
+    document.querySelectorAll('.picker button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var pool = lines[b.dataset.crew];
+        out.textContent = pool[Math.floor(Math.random()*pool.length)];
+      });
+    });
+  })();
+</script>
 </body>
 </html>
